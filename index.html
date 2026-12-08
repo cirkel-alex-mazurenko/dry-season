@@ -144,40 +144,60 @@ textarea:focus{background:var(--c2)}
 </style>
 
 <style>
-/* the board */
-#board{display:none;min-height:100%;background:var(--c0);color:var(--c3);padding:20px 26px 40px;font-size:14px}
+/* the board: same look as the game */
+#board{display:none;min-height:100%;background:var(--room);color:var(--c0);padding:14px;font-size:14px}
 #board.on{display:block}
-#board h1{font-size:24px;display:flex;gap:14px;align-items:center}
-#board h2{font-size:16px;margin:18px 0 10px}
+.bwrap{position:relative;max-width:1500px;margin:0 auto;background:var(--c3);border:10px solid #2a3358;border-radius:8px;overflow:hidden;box-shadow:0 14px 30px #0008}
+.bwrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#1d2b530d 0 1px,transparent 1px 3px)}
+.bhead{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:18px 22px 14px}
+.bhead .pic{width:380px;max-width:100%;height:150px;border:4px solid var(--c0);box-shadow:6px 6px 0 var(--c1);overflow:hidden;background:var(--c3)}
+.bhead .pic svg{width:100%;height:100%;display:block}
+.bt h1{font-size:26px;line-height:1.4;text-shadow:3px 3px 0 var(--c2);letter-spacing:1px}
+.bmon{font-size:15px;color:var(--c1);margin:8px 0 10px}
+.bdam{position:relative;width:170px;height:46px;border:3px solid var(--c0);border-top:none;background:#fff}
+.bdam .w{position:absolute;left:0;right:0;bottom:0;background:var(--sea)}
+.bdam .w::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;background:repeating-linear-gradient(90deg,var(--sea) 0 6px,transparent 6px 12px);animation:wave 1.2s steps(2) infinite}
+.bdam .p{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+.bcat{display:flex;align-items:flex-end;gap:10px}
+.bcat .who{animation:hop .6s steps(3) infinite alternate}
+.bub{max-width:310px;border:4px solid var(--c0);background:#fffdf5;padding:10px 12px;font-size:11px;line-height:1.9;box-shadow:inset 0 0 0 3px #fffdf5,inset 0 0 0 5px var(--c2)}
+.bub b{display:block;width:max-content;background:var(--c0);color:var(--c3);padding:1px 8px;font-weight:400;font-size:9px;margin-bottom:5px}
+.bin{padding:4px 22px 24px}
 #board .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
-#board input{background:var(--c0);border:3px solid var(--c3);color:var(--c3);padding:8px;font-size:14px;letter-spacing:2px;text-transform:uppercase;width:230px;outline:none}
-#board .b{background:var(--c3);color:var(--c0);border:3px solid var(--c3);padding:8px 12px;cursor:pointer;font-size:12px}
-#board .b:hover{background:var(--c2)}
-#board .b.sel{background:var(--c0);color:var(--c3)}
-#board .b.ghost{background:none;color:var(--c2);border-color:var(--c1);font-size:10px}
-#board .chip{border:3px solid var(--c2);padding:5px 9px;font-size:11px;color:var(--c2)}
-#board .chip button{background:none;border:none;color:var(--c2);cursor:pointer;margin-left:6px}
-#board .msg{color:var(--c2);font-size:11px;min-height:20px}
-.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.col{border:4px solid var(--c3);padding:12px;background:var(--c0)}
-.col.cy{border-style:dashed;border-color:var(--c2);background:#27407c}
-.col h3{font-size:14px;margin-bottom:8px;line-height:1.5;display:flex;gap:10px;align-items:center}
-.col .hl{font-size:11px;color:var(--c2);margin-top:10px;line-height:1.8;border-top:2px dashed var(--c1);padding-top:8px}
+#board input{background:#fffdf5;border:4px solid var(--c0);color:var(--c0);padding:9px;font-size:14px;width:260px;outline:none}
+#board input:focus{background:var(--c2)}
+#board .b{background:var(--c0);color:var(--c3);border:3px solid var(--c0);padding:8px 12px;cursor:pointer;font-size:12px;box-shadow:3px 3px 0 var(--c1)}
+#board .b:hover{background:var(--c2);color:var(--c0)}
+#board .b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--c1)}
+#board .b.sel{background:var(--c2);color:var(--c0)}
+#board .b.ghost{background:none;color:var(--c1);border-color:var(--c1);box-shadow:none;font-size:10px}
+#board .msg{color:var(--c1);font-size:11px;min-height:20px}
+.net{font-size:10px;color:var(--c1);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0 4px}
+.st{display:flex;align-items:center;gap:8px;border:3px solid var(--c0);background:#fffdf5;padding:6px 9px;font-size:10px}
+.st i{flex:1;min-width:40px;height:10px;border:2px solid var(--c0);background:#fff;display:block;position:relative}
+.st i b{position:absolute;left:0;top:0;bottom:0;background:var(--sea);transition:width .8s steps(6)}
+.st em{font-style:normal;color:var(--c1);font-size:9px;white-space:nowrap}
+.st.off{opacity:.5}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+.col{border:4px solid var(--c0);background:#fffdf5;box-shadow:6px 6px 0 var(--c1)}
+.col h3{font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:center;background:var(--c0);color:var(--c3);padding:8px 10px}
+.col .body{padding:12px}
+.col.cy{border-style:dashed;background:#fff3c4;box-shadow:6px 6px 0 var(--c2)}
+.col.cy h3{background:var(--c2);color:var(--c0)}
+.col.tot{background:#eaf6fd;box-shadow:6px 6px 0 var(--foam)}
+.col.tot h3{background:var(--c1)}
+.col .hl{font-size:11px;color:var(--c1);margin-top:10px;line-height:1.8;border-top:2px dashed var(--c0);padding-top:8px}
 .col .big{font-size:13px;line-height:1.8}
-.col .m{font-size:11px;color:var(--c2);margin-top:8px}
+.col .m{font-size:11px;margin-top:8px;line-height:1.9}
 .sb{display:grid;grid-template-columns:86px 1fr 46px;gap:8px;align-items:center;font-size:10px;margin:6px 0}
-.sb i{height:14px;border:2px solid var(--c3);display:block;position:relative}
-.sb i b{position:absolute;left:0;top:0;bottom:0;background:var(--c2)}
-.why2{margin-top:14px;border:3px dashed var(--c2);padding:12px;font-size:12px;line-height:2;color:var(--c3)}
-.why2 small{color:var(--c2);font-size:9px}
-.tag{display:inline-block;background:var(--c3);color:var(--c0);padding:1px 6px;font-size:10px}
-.tag.no{background:none;color:var(--c2);border:2px solid var(--c2)}
-.col.tot{border-color:var(--foam)}
-.col.tot h3{color:var(--foam)}
-.sts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
-.st{border:2px solid var(--c3);padding:4px 8px;font-size:10px}
-.st.off{border-color:var(--c1);color:var(--c1)}
-.net{font-size:10px;color:var(--c2);margin-top:6px}
+.sb i{height:14px;border:2px solid var(--c0);background:#fff;display:block;position:relative}
+.sb i b{position:absolute;left:0;top:0;bottom:0;background:var(--sea)}
+.why2{margin-top:18px;border:4px solid var(--c0);background:#fffdf5;padding:12px 14px;font-size:12px;line-height:2;box-shadow:6px 6px 0 var(--c2)}
+.why2 small{color:var(--c1);font-size:9px}
+.tag{display:inline-block;background:var(--c0);color:var(--c3);padding:1px 6px;font-size:10px}
+.tag.no{background:none;color:var(--c0);border:2px solid var(--c0)}
+@media (max-width:1050px){.bhead{grid-template-columns:1fr}}
 </style>
 <div id="board"></div>
 
@@ -649,14 +669,15 @@ function verdict(){
 }
 function results(){
   mark(results);keyHandler=null;setHud(5);SFX.fanfare();
-  const m=meters(S),sh=shown(S),code=encode(S);
+  const m=meters(S),sh=shown(S);
   stage.innerHTML=`<div class="res"><div style="display:flex;gap:14px;align-items:center">${emblem(S.team,56)}<div><p style="font-size:9px;color:#2f6fb7">MINISTER ${TEAMS[S.team]}, HISTORY WILL REMEMBER YOU AS</p><h1>${esc(title(S))}</h1></div></div>
    <div class="grid">${meterHtml(m)}</div>
    <p>YOU SAID: ${PRIN[S.claim]}</p><p>YOUR WATER SPLIT LOOKS LIKE: ${PRIN[sh]}${sh===S.claim?"":" (!)"}</p>
    <p class="why" id="why"></p>
-   <p style="margin-top:8px">YOUR RESULT CODE. READ IT OUT WHEN ASKED:</p><div class="code">${code}</div>
-   <p style="font-size:9px;color:#2f6fb7">KEEP THIS SCREEN OPEN. DO NOT CLOSE THE LAPTOP.</p></div>`;
+   <p id="sent" style="margin-top:12px;border:4px solid var(--c0);background:var(--c2);padding:10px;text-align:center"></p></div>`;
   document.getElementById("why").textContent=S.why?"“"+S.why+"”":"";
+  const sent=()=>{const el=document.getElementById("sent");if(!el)return;el.textContent=!NETON()?"THE END. WELL PLAYED, MINISTER.":Q.length?"SENDING YOUR RESULT TO THE BOARD. KEEP THIS SCREEN OPEN.":"RESULT SENT TO THE BOARD. WELL PLAYED, MINISTER."};
+  sent();TT=setInterval(sent,1000);
 }
 
 /* ============ LIVE TRACKING ============ */
@@ -701,9 +722,7 @@ flush();
 
 /* ============ THE BOARD ============ */
 const board=document.getElementById("board");
-let B={codes:[],view:0,reveal:{}};
-try{const b=JSON.parse(localStorage.getItem("dryseason-board")||"null");if(b&&Array.isArray(b.codes))B.codes=b.codes}catch(e){}
-function saveB(){try{localStorage.setItem("dryseason-board",JSON.stringify({codes:B.codes}))}catch(e){}}
+let B={view:0,reveal:{}};
 const VIEWS=["1 JANUARY","2 FEBRUARY","3 APRIL","4 MAY","5 JUNE","VERDICT"];
 const REAL=[
  ["Cyprus cut farm water by about a third: 22.2 million m3 for 2026, down from 33 million. Households were asked to use 10% less. Hotels and industry were not cut.",
@@ -722,21 +741,25 @@ function setKey(k){BKEY=k;try{k?localStorage.setItem("dryseason-boardkey",k):loc
 async function checkKey(k){const r=await fetch(NET.url+"/rest/v1/events?select=id&session=eq.SETUP-CHECK&limit=1",{headers:{...hdr(),"x-board-key":k},cache:"no-store"});if(!r.ok)throw 0;return(await r.json()).length>0}
 function showBoard(){drawBoard();startLive()}
 function closeBoard(){stopLive();board.classList.remove("on");document.getElementById("shell").style.display="";document.body.style.background="";titleScreen()}
+const BSCENE=["dam","hotel","field","coast","rain","theatre"],BDAM=[12,14,38,38,47,47],BMON=["JANUARY","FEBRUARY","APRIL","MAY","JUNE","THE VERDICT"];
+const BQ=["January. 150 units for a country that needs 200. Who went short?","February. Twenty units less. And the hotels want a grant.","April. Trees or potatoes. Andreas is waiting.","May. 196 million euros, one village and a salty turtle.","June. It rained. Who got the spare water?","The verdict. What they said, and what they did."];
+function bhead(v,quip){return`<div class="key"></div><div class="bhead">
+   <div class="pic"><svg viewBox="0 0 120 56" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${SCENE[BSCENE[v]]()}</svg></div>
+   <div class="bt"><h1>DRY SEASON: THE BOARD</h1><div class="bmon">${BMON[v]}</div><div class="bdam"><div class="w" style="height:${BDAM[v]}%"></div><div class="p">DAM ${BDAM[v]}%</div></div></div>
+   <div class="bcat"><div class="bub"><b>HALLOUMI</b>${esc(quip)}</div><div class="who">${sprite("cat",112)}</div></div></div>`}
 function lockScreen(msg){
-  board.innerHTML=`<h1>${islandIcon(96,INV)}DRY SEASON: THE BOARD</h1><h2>PRESENTER ONLY</h2>
-   <div class="bar"><input id="bk" type="password" placeholder="BOARD PASSWORD" autocomplete="off" aria-label="Board password" style="text-transform:none;letter-spacing:1px"><button class="b" id="un">UNLOCK</button><button class="b ghost" id="back">BACK TO GAME</button></div>
-   <div class="msg">${esc(msg||"")}</div>`;
+  board.innerHTML=`<div class="bwrap">${bhead(0,"Presenter only. Paws off, ministers.")}<div class="bin">
+   <div class="bar"><input id="bk" type="password" placeholder="BOARD PASSWORD" autocomplete="off" aria-label="Board password"><button class="b" id="un">UNLOCK</button><button class="b ghost" id="back">BACK TO GAME</button></div>
+   <div class="msg">${esc(msg||"")}</div></div><div class="key"></div></div>`;
   const inp=document.getElementById("bk"),go=()=>{const k=inp.value.trim();if(!k)return;
     checkKey(k).then(ok=>{if(ok){setKey(k);SFX.ok();showBoard()}else{SFX.no();lockScreen("WRONG PASSWORD.")}},()=>lockScreen("NO CONNECTION. CANNOT CHECK THE PASSWORD."))};
   document.getElementById("un").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};document.getElementById("back").onclick=closeBoard;inp.focus()}
 function openBoard(){document.getElementById("shell").style.display="none";board.classList.add("on");document.body.style.background="#1d2b53";keyHandler=null;
   if(!NETON()){showBoard();return}
   if(!BKEY){lockScreen();return}
-  board.innerHTML="<h1>CHECKING...</h1>";
+  board.innerHTML=`<div class="bwrap">${bhead(0,"One moment. Checking who you are.")}<div class="key"></div></div>`;
   checkKey(BKEY).then(ok=>{if(ok)showBoard();else{setKey("");lockScreen()}},()=>showBoard())}
-function teamsB(){const out={};for(const t in LIVE)out[t]=LIVE[t];
-  for(const c of B.codes){const s=decode(c);if(s){s.done=6;s.manual=true;out[s.team]=s}}
-  return Object.values(out).sort((x,y)=>x.team-y.team)}
+function teamsB(){return Object.values(LIVE).sort((x,y)=>x.team-y.team)}
 const ready=(s,v)=>s.done>=v+1;
 function where(s){return s.done>=6?"FINISHED":s.done>=5?"AT THE VERDICT":"IN CHAPTER "+(s.done+1)}
 function partFor(s,v){const c=s.ch4;
@@ -759,7 +782,7 @@ function totals(R,v,rev){const n=R.length;let b;
   else{const ms=R.map(meters);b=Object.keys(ms[0]).map(k=>{const p=Math.round(ms.reduce((x,m)=>x+m[k],0)/n);return sbar(k,p,p)}).join("")
     +`<div class="m">RULE THEY SAID</div>`+counts(R,PRIN,s=>s.claim)+`<div class="m">RULE THE SPLIT SHOWS</div>`+counts(R,PRIN,shown)}
   if(rev)b+=`<div class="m">AVERAGE CYPRUS MATCH: <span class="tag">${Math.round(R.reduce((x,s)=>x+partFor(s,v),0)/n)}%</span></div>`;
-  return`<div class="col tot"><h3>ALL TEAMS (${n})</h3>${b}</div>`}
+  return`<div class="col tot"><h3>ALL TEAMS (${n})</h3><div class="body">${b}</div></div>`}
 function bars(a){const r=ratios(a);return SECT.map(([k])=>`<div class="sb"><span>${SHORT[k]}</span><i><b style="width:${Math.round(r[k]*100)}%"></b></i><span>${Math.round(r[k]*100)}%</span></div>`).join("")}
 function yes(v,t){return`<span class="tag${v?"":" no"}">${v?"YES":"NO"}</span> ${t}`}
 function colBody(s,v){
@@ -773,43 +796,28 @@ function colBody(s,v){
   return(s.team<0?"":`<div class="big">${esc(title(s))}</div>`)+Object.entries(m).map(([k,x])=>`<div class="sb"><span>${k}</span><i><b style="width:${x}%"></b></i><span>${x}</span></div>`).join("")+
     (s.team<0?`<div class="m">SPLIT LOOKS LIKE:<br><span class="tag">${PRIN[sh]}</span></div>`:`<div class="m">SAID: <span class="tag no">${PRIN[s.claim]}</span></div><div class="m">SPLIT LOOKS LIKE: <span class="tag${sh===s.claim?"":" no"}">${PRIN[sh]}</span>${sh===s.claim?"":" (!)"}</div>`);
 }
-function drawBoard(msg){
-  const old=document.getElementById("bc"),keep=old?{v:old.value,f:document.activeElement===old}:null;
+function drawBoard(){
   const T=teamsB(),v=B.view,rev=!!B.reveal[v],R=T.filter(s=>ready(s,v));
-  let cols=T.map(s=>`<div class="col"><h3>${emblem(s.team,30,true)}<span>MINISTER ${TEAMS[s.team]}</span></h3>${ready(s,v)
+  let cols=T.map(s=>`<div class="col"><h3>${emblem(s.team,30,true)}<span>MINISTER ${TEAMS[s.team]}</span></h3><div class="body">${ready(s,v)
     ?colBody(s,v)+(v===5&&s.why?`<div class="hl">&ldquo;${esc(s.why)}&rdquo;</div>`:"")+(rev?`<div class="m">CYPRUS MATCH${v<5?"":" OVERALL"}: <span class="tag">${partFor(s,v)}%</span></div>`:"")
-    :`<div class="m">NOT THERE YET.<br>${where(s)}.</div>`}</div>`).join("");
+    :`<div class="m">NOT THERE YET.<br>${where(s)}.</div>`}</div></div>`).join("");
   if(R.length>1)cols+=totals(R,v,rev);
-  if(rev)cols+=`<div class="col cy"><h3>${islandIcon(54,INV)}<span>WHAT CYPRUS DID</span></h3>${colBody(CYPRUS,v)}</div>`;
+  if(rev)cols+=`<div class="col cy"><h3>${islandIcon(54)}<span>WHAT CYPRUS DID</span></h3><div class="body">${colBody(CYPRUS,v)}</div></div>`;
   let why="";
   if(rev&&v<5)why=`<div class="why2">${esc(REAL[v][0])}<br>${esc(REAL[v][1])}<br><small>${esc(REAL[v][2])}. Bars and unit figures are the game's translation of these decisions.</small></div>`;
   if(rev&&v===5&&R.length){const best=[...R].sort((x,y)=>match(y).total-match(x).total)[0];
     why=`<div class="why2">CLOSEST TO THE REAL MINISTER: MINISTER ${TEAMS[best.team]}, ${match(best).total}% MATCH.<br>Closest does not mean right. Was the real minister fair?<br><small>The meters and the principle for Cyprus are the game's own reading of the real choices.</small></div>`}
-  const net=NETON()?(netState==="LIVE"?"LIVE. RUNS APPEAR BY THEMSELVES.":netState==="RETRYING"?"CONNECTION LOST. RETRYING.":"CONNECTING."):"LIVE TRACKING IS OFF. USE RESULT CODES.";
-  board.innerHTML=`<h1>${islandIcon(96,INV)}DRY SEASON: THE BOARD</h1>
-   <div class="net">${net} SESSION: ${esc(SESSION)}</div>
-   <div class="sts">${TEAMS.map((n,t)=>{const s=T.find(x=>x.team===t);return`<span class="st${s?"":" off"}">${n}: ${s?where(s):"NOT STARTED"}</span>`}).join("")}</div>
-   <div class="bar"><input id="bc" maxlength="12" placeholder="RESULT CODE" autocomplete="off" spellcheck="false" aria-label="Result code"><button class="b" id="add">ADD</button>
-    ${T.filter(s=>s.manual).map(s=>`<span class="chip">${TEAMS[s.team]}<button data-t="${s.team}" aria-label="Remove ${TEAMS[s.team]}">X</button></span>`).join("")}
-    ${T.length?"":'<button class="b ghost" id="demo">LOAD DEMO DATA</button>'}<button class="b ghost" id="back">BACK TO GAME</button></div>
-   <div class="msg">${esc(msg||(T.length?"":NETON()?"WAITING FOR MINISTERS.":"TYPE EACH TEAM'S RESULT CODE AND PRESS ADD."))}</div>
+  const net=NETON()?(netState==="LIVE"?"LIVE":netState==="RETRYING"?"CONNECTION LOST. RETRYING":"CONNECTING"):"NO DATABASE";
+  const quip=!T.length?"Waiting for ministers. I have all day.":rev?"And this is what the real minister did.":BQ[v];
+  board.innerHTML=`<div class="bwrap">${bhead(v,quip)}<div class="bin">
+   <div class="net"><span>${net} . SESSION ${esc(SESSION)}</span><button class="b ghost" id="back">BACK TO GAME</button></div>
+   <div class="sts">${TEAMS.map((n,t)=>{const s=T.find(x=>x.team===t);return`<span class="st${s?"":" off"}">${emblem(t,22)}<span>${n}</span><i><b style="width:${s?Math.round(100*s.done/6):0}%"></b></i><em>${s?where(s):"NOT STARTED"}</em></span>`}).join("")}</div>
    <div class="bar">${VIEWS.map((n,i)=>`<button class="b${i===v?" sel":""}" data-v="${i}">${n}</button>`).join("")}<button class="b" id="rev" style="margin-left:auto">${rev?"HIDE CYPRUS":"REVEAL CYPRUS"}</button></div>
-   <div class="cols">${cols||'<div class="col"><h3>NO MINISTERS YET</h3></div>'}</div>${why}`;
-  const inp=document.getElementById("bc");if(keep){inp.value=keep.v;if(keep.f)inp.focus()}
-  const add=()=>{const s=decode(inp.value);if(!s){SFX.no();drawBoard("THAT CODE DOES NOT CHECK OUT. READ IT AGAIN.");return}
-    B.codes=B.codes.filter(c=>{const o=decode(c);return o&&o.team!==s.team});B.codes.push(encode(s));saveB();SFX.ok();inp.value="";drawBoard("MINISTER "+TEAMS[s.team]+" ADDED.")};
-  document.getElementById("add").onclick=add;inp.onkeydown=e=>{if(e.key==="Enter")add()};
-  board.querySelectorAll(".chip button").forEach(b=>b.onclick=()=>{B.codes=B.codes.filter(c=>decode(c).team!==+b.dataset.t);saveB();drawBoard()});
+   <div class="cols">${cols||'<div class="col"><h3>NO MINISTERS YET</h3><div class="body"><div class="m">Their columns appear here as they play.</div></div></div>'}</div>${why}</div><div class="key"></div></div>`;
   board.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{B.view=+b.dataset.v;SFX.tick();drawBoard()});
   document.getElementById("rev").onclick=()=>{B.reveal[v]=!rev;if(!rev)SFX.fanfare();drawBoard()};
   document.getElementById("back").onclick=closeBoard;
-  const d=document.getElementById("demo");if(d)d.onclick=()=>{B.codes=DEMO.map(encode);saveB();drawBoard("DEMO DATA LOADED. REMOVE IT BEFORE CLASS.")};
 }
-const DEMO=[
- {team:0,a1:{H:40,T:4,F:96,L:10},a2:{H:40,T:2,F:78,L:10},grants:0,ch3:1,ch4:{desal:0,farm:1,pipes:1,consult:1},ch5:0,claim:0},
- {team:1,a1:{H:36,T:10,F:94,L:10},a2:{H:34,T:10,F:76,L:10},grants:1,ch3:0,ch4:{desal:1,farm:0,pipes:0,consult:0},ch5:3,claim:0},
- {team:2,a1:{H:30,T:8,F:104,L:8},a2:{H:26,T:7,F:90,L:7},grants:0,ch3:3,ch4:{desal:0,farm:0,pipes:1,consult:0},ch5:1,claim:2},
- {team:3,a1:{H:40,T:10,F:90,L:10},a2:{H:40,T:10,F:70,L:10},grants:1,ch3:2,ch4:{desal:1,farm:1,pipes:0,consult:0},ch5:2,claim:1}];
 
 /* ============ BOOT ============ */
 (function(){const h=(location.hash||"").replace("#","").toUpperCase();if(h==="BOARD"){openBoard();return}titleScreen()})();
