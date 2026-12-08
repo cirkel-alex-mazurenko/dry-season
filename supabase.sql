@@ -4,7 +4,7 @@ create table public.events (
   created_at timestamptz not null default now(),
   session text not null check (char_length(session) between 1 and 30),
   run_id text not null check (char_length(run_id) between 8 and 40),
-  team smallint not null check (team between 0 and 3),
+  team smallint not null check (team between 0 and 4),
   done smallint not null check (done between 0 and 6),
   state jsonb not null check (pg_column_size(state) < 4000)
 );

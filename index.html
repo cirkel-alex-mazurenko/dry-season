@@ -181,6 +181,7 @@ textarea:focus{background:var(--c2)}
 .st.off{opacity:.5}
 .cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
 .col{border:4px solid var(--c0);background:#fffdf5;box-shadow:6px 6px 0 var(--c1)}
+.col h3 small{font-size:9px;color:var(--c2)}
 .col h3{font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:center;background:var(--c0);color:var(--c3);padding:8px 10px}
 .col .body{padding:12px}
 .col.cy{border-style:dashed;background:#fff3c4;box-shadow:6px 6px 0 var(--c2)}
@@ -213,7 +214,8 @@ const CFG={
   budget:196,cost:{grants:3,desal:140,farm:50,pipes:60},
   rain:30
 };
-const TEAMS=["KOURION","IDALION","MARION","SOLI"];
+const TEAMS=["KOURION","IDALION","MARION","SOLI","SOCRATES"];
+const GUEST=4; // the ethics expert plays under this code
 const SECT=[["H","HOMES"],["T","HOTELS"],["F","FARMS"],["L","ANIMALS+INDUSTRY"]];
 const SHORT={H:"HOMES",T:"HOTELS",F:"FARMS",L:"ANIM+IND"};
 const PRIN=["NEED FIRST","MOST VALUE PER DROP","EQUAL SHARES"];
@@ -414,7 +416,8 @@ emb:[
 ["000000000000","033333333330","000000000000",".030.030.030",".030.030.030",".030.030.030",".030.030.030",".030.030.030",".030.030.030","000000000000","033333333330","000000000000"],
 ["..00000000..",".0333333330.",".0311311130.",".0333333330.",".0313113130.",".0333333330.",".0311131130.",".0333333330.",".0313311130.",".0333333330.","..00000000..","............"],
 ["....0000....","....0330....",".00..00..00.",".0.003300.0.",".0003333000.","..03333330..","..03113330..","..03333330..","...033330...","....0330....","....0330....","...000000..."],
-["......000...",".....03330..",".....0303000",".....033000.","......030...","......030...",".000.0330...","033300330...","0333333330..","0333333330..",".03333330...","..000000...."]]
+["......000...",".....03330..",".....0303000",".....033000.","......030...","......030...",".000.0330...","033300330...","0333333330..","0333333330..",".03333330...","..000000...."],
+["............","..00....00..",".0330000330.",".0333333330.",".0310330130.",".0333003330.",".0333333330.","..03111130..","..03111130..","..03311330..","...030030...","..000..000.."]]
 };
 function rects(g,x,y,pal){pal=pal||SHADE;let r="";g.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=pal[row[i]];if(c)r+=`<rect x="${x+i}" y="${y+j}" width="1.03" height="1.03" fill="${c}"/>`}});return r}
 const Rc=(x,y,w,h,c,pal)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${(pal||SHADE)[c]}"/>`;
@@ -564,7 +567,7 @@ function enter(code){
     document.getElementById("c").onclick=()=>{SFX.ok();resume()};
     document.getElementById("n").onclick=()=>{SFX.ok();S=fresh(t);save();briefing()};return}
   S=fresh(t);save();SFX.happy();hud.classList.remove("on");keyHandler=null;
-  stage.innerHTML=`<div class="card">${emblem(t,120)}<small style="display:block;margin-top:14px">THE ANCIENT CITY-KINGDOM OF ${TEAMS[t]} SENDS ITS MINISTER</small><h1>MINISTER ${TEAMS[t]}</h1><button class="btn" id="go">TAKE OFFICE</button></div>`;
+  stage.innerHTML=`<div class="card">${emblem(t,120)}<small style="display:block;margin-top:14px">${t===GUEST?"THE ETHICS EXPERT TAKES THE CHAIR. NO PRESSURE.":"THE ANCIENT CITY-KINGDOM OF "+TEAMS[t]+" SENDS ITS MINISTER"}</small><h1>MINISTER ${TEAMS[t]}</h1><button class="btn" id="go">TAKE OFFICE</button></div>`;
   stage.querySelector("svg").style.margin="0 auto";const b=document.getElementById("go");b.onclick=()=>{SFX.ok();briefing()};b.focus();
 }
 function resume(){resetHist();if(S.done>=6)results();else[ch1,ch2,ch3,ch4,ch5,verdict][S.done]()}
@@ -703,7 +706,7 @@ let LIVE={},lastId=0,pollTimer=null,netState="CONNECTING";
 function num(v,lo,hi){if(v===null||v===undefined||v==="")return null;v=Math.round(Number(v));return Number.isFinite(v)&&v>=lo&&v<=hi?v:null}
 function alloc(a,sup){if(!a||typeof a!=="object")return null;const o={};for(const k of["H","T","F","L"]){o[k]=num(a[k],0,CFG.need[k]);if(o[k]===null)return null}return sum(o)===sup?o:null}
 function fromEvent(e){
-  const st=e&&e.state,team=num(e&&e.team,0,3);if(team===null||!st||typeof st!=="object")return null;
+  const st=e&&e.state,team=num(e&&e.team,0,TEAMS.length-1);if(team===null||!st||typeof st!=="object")return null;
   const c=st.ch4&&typeof st.ch4==="object"?st.ch4:{};
   const s={team,done:0,a1:alloc(st.a1,CFG.supply[1]),a2:alloc(st.a2,CFG.supply[2]),grants:st.grants==null?null:(st.grants?1:0),ch3:num(st.ch3,0,3),
     ch4:{desal:c.desal?1:0,farm:c.farm?1:0,pipes:c.pipes?1:0,consult:c.consult?1:0},ch5:num(st.ch5,0,3),claim:num(st.claim,0,2),why:typeof st.why==="string"?st.why.slice(0,160):""};
@@ -798,7 +801,7 @@ function colBody(s,v){
 }
 function drawBoard(){
   const T=teamsB(),v=B.view,rev=!!B.reveal[v],R=T.filter(s=>ready(s,v));
-  let cols=T.map(s=>`<div class="col"><h3>${emblem(s.team,30,true)}<span>MINISTER ${TEAMS[s.team]}</span></h3><div class="body">${ready(s,v)
+  let cols=T.map(s=>`<div class="col"><h3>${emblem(s.team,30,true)}<span>MINISTER ${TEAMS[s.team]}${s.team===GUEST?"<br><small>THE ETHICS EXPERT</small>":""}</span></h3><div class="body">${ready(s,v)
     ?colBody(s,v)+(v===5&&s.why?`<div class="hl">&ldquo;${esc(s.why)}&rdquo;</div>`:"")+(rev?`<div class="m">CYPRUS MATCH${v<5?"":" OVERALL"}: <span class="tag">${partFor(s,v)}%</span></div>`:"")
     :`<div class="m">NOT THERE YET.<br>${where(s)}.</div>`}</div></div>`).join("");
   if(R.length>1)cols+=totals(R,v,rev);
